@@ -1,2 +1,3 @@
 # webrtc_renderer
-frontend renderer project
+
+c++ and webrtc
