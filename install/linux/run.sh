@@ -4,7 +4,7 @@ set -euo pipefail
 SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_ROOT="$(cd -- "${SCRIPT_DIR}/../.." && pwd)"
 
-APP_PATH="${PROJECT_ROOT}/build/MyCppProject"
+APP_PATH="${PROJECT_ROOT}/build/WebServer"
 
 if [[ ! -x "$APP_PATH" ]]; then
   echo "App not found or not executable: $APP_PATH"
