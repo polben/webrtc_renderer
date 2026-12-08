@@ -1,21 +1,22 @@
-#include <iostream>
-#include <string>
-#include <cstring>
+#include <asio/io_context.hpp>
+#include <memory>
 
-#include <sys/socket.h>
-#include <netinet/in.h>
-#include <arpa/inet.h>
-#include <unistd.h>
-#include <asio.hpp>
+#include "main_server.h"
 
-#include "file_reader.h"
 
 int main()
 {
-    asio::io_context io;
 
-    std::cout << "Standalone Asio is working!" << std::endl;
+    asio::io_context asioContext;
 
+    std::unique_ptr<MainServer> mainServer = std::make_unique<MainServer>(
+        asioContext,
+        "127.0.0.1",
+        8080
+    );
     
+    mainServer->spin();
+
+
     return 0;
 }
