@@ -26,26 +26,36 @@
 
 MainServer::MainServer(boost::asio::io_context& ioContext) : ioContext(ioContext)
 {
+    serverUp = false;
+
     tcpAcceptor = std::make_unique<boost::asio::ip::tcp::acceptor>(
         ioContext
     );
 
     tcpAcceptor->open(tcp::v4());
 
-    tcpAcceptor->bind({
-        boost::asio::ip::make_address("127.0.0.1"),
-        8080
-    });
+    try{
+        tcpAcceptor->bind({
+            boost::asio::ip::make_address("127.0.0.1"),
+            8080
+        });
+        tcpAcceptor->listen();
 
-    tcpAcceptor->listen();
-
-
+        serverUp = true;
+    } catch (std::exception& startupException) {
+        std::cout << "error when binding tcp acceptor: " << startupException.what() << std::endl;
+    }
 
 };
 
-void MainServer::spin()
+bool MainServer::spin()
 {
-    while (true)
+
+    if(!serverUp){
+        return false; 
+    }
+
+    while (serverUp)
     {
         std::cout << "waiting for a connection.." << std::endl;
 
@@ -70,10 +80,16 @@ void MainServer::spin()
         }
         catch (const std::exception& e)
         {
-            std::cerr << "Connection error: "
-                      << e.what() << std::endl;
+            if(!serverUp){ // Interrupted system call [system:4 at /usr/include/boost/asio/detail/reactive_socket_service.hpp:507 in function 'accept']
+
+                break;
+            }
+
+            std::cerr << "connection error: " << e.what() << std::endl;
         }
     }
+
+    return true;
 }
 
 
