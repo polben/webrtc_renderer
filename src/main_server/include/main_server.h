@@ -1,22 +1,25 @@
 #pragma once
 
-#include <asio/io_context.hpp>
-#include <asio/ip/tcp.hpp>
+#include <boost/asio/ip/tcp.hpp>
 #include <memory>
+#include <boost/beast.hpp>
 
-using asio::ip::tcp;
+namespace beast = boost::beast;
+
+using tcp = boost::asio::ip::tcp;
+
 
 class MainServer{
 
 public:
-    MainServer(asio::io_context& ioContext, std::string ip = "127.0.0.1", int port = 8080);
+    MainServer(boost::asio::io_context& ioContext);
 
     void spin();
 private:
-    void connectionThread(std::unique_ptr<tcp::socket> socket);
-
+    void connectionThread(std::unique_ptr<beast::tcp_stream> stream);
+    void send_response(tcp::socket& socket, beast::http::status status, std::string body, std::string content_type = "text/html");
 private:
-    asio::io_context& ioContext;
+    boost::asio::io_context& ioContext;
     std::unique_ptr<tcp::acceptor> tcpAcceptor;
 
 };

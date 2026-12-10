@@ -35,6 +35,7 @@ private:
     static std::filesystem::path getRenderShaderDirectory();
     static std::filesystem::path getComputeShaderDirectory();
     static std::filesystem::path getSharedMathDirectory();
+    static std::filesystem::path getWebDirectory();
 
     static std::filesystem::path getFileReaderTestDirectory();
 

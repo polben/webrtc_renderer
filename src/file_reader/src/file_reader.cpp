@@ -49,6 +49,12 @@ std::filesystem::path FileReader::getFileReaderTestDirectory()
         / "test";
 }
 
+std::filesystem::path FileReader::getWebDirectory()
+{
+    return getProjectRootDirectory() / "src" / "www";
+}
+
+
 bool FileReader::readTextFile(
     const std::filesystem::path& fileName,
     std::string& shaderOut)
@@ -60,8 +66,9 @@ bool FileReader::readTextFile(
     }
 
     
-    const std::array<std::filesystem::path, 4> shaderDirectories =
+    const std::array<std::filesystem::path, 5> shaderDirectories =
     {
+        getWebDirectory(),
         getRenderShaderDirectory(),
         getComputeShaderDirectory(),
         getSharedMathDirectory(),
