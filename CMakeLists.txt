@@ -12,6 +12,7 @@ add_executable(WebServer
     # Main
     src/main.cpp
     src/main_server/src/main_server.cpp
+    src/main_server/src/request_router.cpp
 
     # File reader
     src/file_reader/src/file_reader.cpp

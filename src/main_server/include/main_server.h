@@ -1,5 +1,6 @@
 #pragma once
 
+#include "request_router.h"
 #include <boost/asio/ip/tcp.hpp>
 #include <memory>
 #include <boost/beast.hpp>
@@ -7,6 +8,7 @@
 namespace beast = boost::beast;
 
 using tcp = boost::asio::ip::tcp;
+
 
 
 class MainServer{
@@ -24,4 +26,5 @@ private:
     boost::asio::io_context& ioContext;
     std::unique_ptr<tcp::acceptor> tcpAcceptor;
     bool serverUp = false;
+    std::unique_ptr<RequestRouter> requestRouter;
 };
